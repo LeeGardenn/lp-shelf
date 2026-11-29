@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 const DATA_SOURCE_ID = '426b2fee-d8d2-819c-ba0f-000b4094f558'; // 💿 LP
 const DATABASE_ID = '426b2feed8d2811db0d7c6258fb3e127';
 const STATUS = '💿 소장 중';
+const MAIN_PAGE_ID = '426b2feed8d28162977bfb541cf56b03'; // My Space
 const TOKEN = process.env.NOTION_TOKEN;
 
 async function notion(path, body, version) {
@@ -65,7 +66,9 @@ async function main() {
     await fs.writeFile('covers/' + name, Buffer.from(await res.arrayBuffer()));
     keep.add(name);
     const t = text(pr['앨범명']);
-    items.push({ u: pg.url, t, a: text(pr['아티스트']), y: pr['발매연도']?.number ?? '', img: 'covers/' + name, c: color(t) });
+    // Open the LP as a centered popup over My Space instead of the plain table page
+    const u = `https://www.notion.so/${MAIN_PAGE_ID}?p=${pg.id.replace(/-/g, '')}&pm=c`;
+    items.push({ u, t, a: text(pr['아티스트']), y: pr['발매연도']?.number ?? '', img: 'covers/' + name, c: color(t) });
   }
   for (const old of await fs.readdir('covers')) if (!keep.has(old)) await fs.unlink('covers/' + old);
 
