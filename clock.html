@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clock</title>
+<style>
+html,body{margin:0;height:100%;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",sans-serif;color:#37352f}
+body{display:flex;align-items:center;justify-content:center}
+.c{text-align:center;padding:14px 10px}
+.time{font-size:44px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1}
+.time small{font-size:18px;font-weight:500;color:#9b9a97;margin-left:4px}
+.ampm{font-size:13px;font-weight:600;color:#9b9a97;letter-spacing:.08em;margin-bottom:6px}
+.date{margin-top:10px;font-size:13px;color:#787774}
+@media (prefers-color-scheme:dark){body{color:#e6e6e5}.date{color:#9b9a97}}
+</style></head><body>
+<div class="c"><div class="ampm" id="ap"></div><div class="time" id="t"></div><div class="date" id="d"></div></div>
+<script>
+const D=['일','월','화','수','목','금','토'];
+const p=n=>String(n).padStart(2,'0');
+function tick(){const n=new Date(),h=n.getHours();
+document.getElementById('ap').textContent=h<12?'오전':'오후';
+document.getElementById('t').innerHTML=(h%12||12)+':'+p(n.getMinutes())+'<small>'+p(n.getSeconds())+'</small>';
+document.getElementById('d').textContent=(n.getMonth()+1)+'월 '+n.getDate()+'일 '+D[n.getDay()]+'요일';}
+tick();setInterval(tick,1000);
+</script></body></html>
