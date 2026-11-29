@@ -16,11 +16,11 @@ html,body{margin:0;background:transparent;font-family:-apple-system,BlinkMacSyst
 .cap{margin-top:7px;font-size:12px;font-weight:600;color:#37352f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cap i{display:block;font-style:normal;font-weight:400;font-size:11px;color:#888;overflow:hidden;text-overflow:ellipsis}
 .empty{color:#999;font-size:13px;padding:0 16px}
-.m{position:fixed;inset:0;background:rgba(15,15,15,.45);display:flex;align-items:center;justify-content:center;padding:10px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.m{position:fixed;top:6px;bottom:6px;left:6px;display:flex;align-items:flex-start;z-index:9;opacity:0;pointer-events:none;transition:opacity .15s}
 .m.show{opacity:1;pointer-events:auto}
-.card{position:relative;background:#fff;color:#37352f;border-radius:10px;width:100%;max-width:640px;max-height:100%;overflow:auto;display:flex;gap:18px;padding:18px;box-sizing:border-box;box-shadow:0 12px 40px rgba(0,0,0,.3);transform:translateY(8px);transition:transform .2s}
+.card{position:relative;background:#fff;color:#37352f;border-radius:10px;width:100%;max-height:100%;overflow:auto;display:flex;gap:16px;padding:16px;box-sizing:border-box;box-shadow:0 10px 32px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.05);transform:translateY(6px);transition:transform .15s}
 .m.show .card{transform:none}
-.card>img{width:150px;height:150px;flex:none;border-radius:4px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.card>img{width:120px;height:120px;flex:none;border-radius:4px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .info{flex:1;min-width:0}
 .info h2{margin:0 26px 4px 0;font-size:18px;line-height:1.3}
 .sub{font-size:13px;color:#787774}
@@ -32,9 +32,9 @@ html,body{margin:0;background:transparent;font-family:-apple-system,BlinkMacSyst
 .side ol{margin:0;padding-left:20px;font-size:12.5px;line-height:1.55}
 .note{margin-top:10px;font-size:11.5px;color:#9b9a97}
 .none{margin-top:12px;font-size:12px;color:#9b9a97}
-.x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;line-height:1;color:#9b9a97;cursor:pointer}
 .open{display:inline-block;margin-top:12px;font-size:12px;color:#37352f;background:#f1f0ef;border:0;border-radius:5px;padding:5px 10px;cursor:pointer}
-@media(max-width:460px){.card{flex-direction:column;align-items:center}.card>img{width:120px;height:120px}.info{width:100%}}
+@media(max-width:460px){.card{flex-direction:column;align-items:center}.card>img{width:96px;height:96px}.info{width:100%}}
+@media(hover:hover){.open{display:none}}
 </style></head><body>
 <div class="t">💿 LP Shelf</div>
 <div class="row">
@@ -54,19 +54,33 @@ html,body{margin:0;background:transparent;font-family:-apple-system,BlinkMacSyst
 const D=[{"u":"https://app.notion.com/p/An-Evening-with-Silk-Sonic-426b2feed8d2810facc2f80be301e9a1","t":"An Evening with Silk Sonic","a":"Silk Sonic","y":2021,"img":"covers/426b2feed8d2810facc2f80be301e9a1.jpg","g":["R&B"],"r":"⭐⭐⭐⭐","sides":[{"s":"Side A","t":["Silk Sonic Intro","Leave the Door Open","Fly as Me","After Last Night (with Thundercat & Bootsy Collins)","Smokin Out the Window"]},{"s":"Side B","t":["Put On a Smile","777","Skate","Blast Off"]}],"note":""},{"u":"https://app.notion.com/p/My-Dear-Melancholy-426b2feed8d28111813dc6f1f0290648","t":"My Dear Melancholy,","a":"The Weeknd","y":2018,"img":"covers/426b2feed8d28111813dc6f1f0290648.jpg","g":["R&B"],"r":"⭐⭐⭐⭐⭐","sides":[{"s":"Side A","t":["Call Out My Name","Try Me","Wasted Times","I Was Never There (feat. Gesaffelstein)","Hurt You (feat. Gesaffelstein)","Privilege"]}],"note":""},{"u":"https://app.notion.com/p/Blonde-426b2feed8d28126a8d9e90b0e414753","t":"Blonde","a":"Frank Ocean","y":2016,"img":"covers/426b2feed8d28126a8d9e90b0e414753.webp","g":["R&B"],"r":"⭐⭐⭐⭐⭐","sides":[{"s":"Side A","t":["Nikes","Ivy","Pink + White","Be Yourself"]},{"s":"Side B","t":["Solo","Skyline To","Self Control","Good Guy","Nights"]},{"s":"Side C","t":["Solo (Reprise)","Pretty Sweet","Facebook Story","Close to You","White Ferrari"]},{"s":"Side D","t":["Seigfried","Godspeed","Futura Free"]}],"note":""},{"u":"https://app.notion.com/p/Dawn-FM-426b2feed8d281a98097faf44de7f327","t":"Dawn FM","a":"The Weeknd","y":2022,"img":"covers/426b2feed8d281a98097faf44de7f327.webp","g":["팝","일렉트로닉"],"r":"⭐⭐⭐⭐⭐","sides":[{"s":"Side A","t":["Dawn FM","Gasoline","How Do I Make You Love Me?","Take My Breath"]},{"s":"Side B","t":["Sacrifice","A Tale by Quincy","Out of Time","Here We Go… Again (feat. Tyler, The Creator)"]},{"s":"Side C","t":["Best Friends","Is There Someone Else?","Starry Eyes","Every Angel Is Terrifying"]},{"s":"Side D","t":["Don't Break My Heart","I Heard You're Married (feat. Lil Wayne)","Less Than Zero","Phantom Regret by Jim"]}],"note":""},{"u":"https://app.notion.com/p/After-Hours-426b2feed8d281cb8dbeff9260081f73","t":"After Hours","a":"The Weeknd","y":2020,"img":"covers/426b2feed8d281cb8dbeff9260081f73.webp","g":["팝","힙합"],"r":"⭐⭐⭐⭐⭐","sides":[{"s":"Side A","t":["Alone Again","Too Late","Hardest to Love","Scared to Live"]},{"s":"Side B","t":["Snowchild","Escape from LA","Heartless","Faith"]},{"s":"Side C","t":["Blinding Lights","In Your Eyes","Save Your Tears"]},{"s":"Side D","t":["Repeat After Me (Interlude)","After Hours","Until I Bleed Out"]}],"note":""},{"u":"https://app.notion.com/p/SOS-426b2feed8d281cc9464f0131f9f7996","t":"SOS","a":"SZA","y":2022,"img":"covers/426b2feed8d281cc9464f0131f9f7996.webp","g":["R&B"],"r":"⭐⭐⭐⭐⭐","sides":[{"s":"Side A","t":["SOS","Kill Bill","Seek & Destroy","Low","Love Language","Blind"]},{"s":"Side B","t":["Used (feat. Don Toliver)","Snooze","Notice Me","Gone Girl","Smoking on My Ex Pack","Ghost in the Machine (feat. Phoebe Bridgers)"]},{"s":"Side C","t":["F2F","Nobody Gets Me","Conceited","Special","Too Late","Far"]},{"s":"Side D","t":["Shirt","Open Arms (feat. Travis Scott)","I Hate U","Good Days","Forgiveless (feat. Ol' Dirty Bastard)"]}],"note":""},{"u":"https://app.notion.com/p/Boyhood-426b2feed8d280a5bc2ac0397c0540bd","t":"Boyhood","a":"Changmo","y":2019,"img":"covers/426b2feed8d280a5bc2ac0397c0540bd.jpg","g":["힙합"],"r":"⭐⭐⭐","sides":[{"s":"Side A","t":["빌었어","METEOR","위업 (Feat. Okasian, UNEDUCATED KID)","2 minutes of hell (Feat. Paul Blanco)","나의고향서울","더 위로","Dearlove (skit)"]},{"s":"Side B","t":["세레나데","031576 (Feat. KIRIN)","REMEDY (Feat. 청하)","meet me in Toronto (Feat. Paul Blanco)","Hotel Walkerhill (Feat. Hash Swan)","S T A R T"]}],"note":""},{"u":"https://app.notion.com/p/Freudian-427b2feed8d2818bb9badfd1ea578f25","t":"Freudian","a":"Daniel Caesar","y":2017,"img":"covers/427b2feed8d2818bb9badfd1ea578f25.webp","g":["R&B"],"r":"⭐⭐⭐⭐","sides":[{"s":"Side A","t":["Get You (feat. Kali Uchis)","Best Part (feat. H.E.R.)","Hold Me Down","Neu Roses (Transgressor's Song)","Loose"]},{"s":"Side B","t":["We Find Love","Blessed","Take Me Away (feat. Syd)","Transform (feat. Charlotte Day Wilson)","Freudian"]}],"note":""},{"u":"https://app.notion.com/p/K-FLIP-427b2feed8d281148b74e22a205f7c42","t":"K-FLIP+","a":"Sik-K & Lil Moshpit","y":2025,"img":"covers/427b2feed8d281148b74e22a205f7c42.webp","g":["힙합"],"r":"⭐⭐⭐⭐⭐","sides":[{"s":"Side A","t":["K-FLIP","KC2 (Feat. JMIN, 김하온 (HAON))","LALALA (Snitch Club)","INTERLUDE","SELF HATE (Feat. 호미들)"]},{"s":"Side B","t":["PUBLIC ENEMY (Feat. 노윤하, Wuuslime)","MADE IN KCOREA (1TAKEBAR)","LOV3 (Feat. Bryan Chase, Okasian)","NEW ANTHEM (Feat. PENOMECO)","PUBLIC ENEMY REMIX (Feat. CHANGMO, ZICO)"]}],"note":""},{"u":"https://app.notion.com/p/427b2feed8d281c5843fd22bbf97f687","t":"이상비행","a":"한로로","y":2023,"img":"covers/427b2feed8d281c5843fd22bbf97f687.jpg","g":["인디","록"],"r":"⭐⭐⭐⭐","sides":[{"s":"Side A","t":["이상비행","해초","화해","금붕어","자처","사랑하게 될 거야"]},{"s":"Side B","t":["입춘","거울","비틀비틀 짝짜꿍","정류장","하루살이"]}],"note":""}];
 const m=document.getElementById('m'),card=document.getElementById('card');
 const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function show(i){const d=D[i];
-card.innerHTML='<button class="x" aria-label="닫기">×</button><img src="'+h(d.img)+'" alt=""><div class="info"><h2>'+h(d.t)+'</h2><div class="sub">'+h(d.a)+(d.y?' · '+d.y:'')+'</div>'
+const HOVER=matchMedia('(hover:hover)').matches;
+let cur=-1,timer;
+function openPage(i){const u=D[i].u;const w=window.open(u,'_blank');if(!w)location.href=u}
+function show(i,el){if(cur===i&&m.classList.contains('show'))return;cur=i;const d=D[i];
+card.innerHTML='<img src="'+h(d.img)+'" alt=""><div class="info"><h2>'+h(d.t)+'</h2><div class="sub">'+h(d.a)+(d.y?' · '+d.y:'')+'</div>'
 +'<div class="chips">'+d.g.map(x=>'<span class="chip">'+h(x)+'</span>').join('')+(d.r?'<span class="rate">'+h(d.r)+'</span>':'')+'</div>'
 +(d.sides.length?'<div class="tl">'+d.sides.map(sd=>'<div class="side">'+(sd.s?'<b>'+h(sd.s)+'</b>':'')+'<ol>'+sd.t.map(x=>'<li>'+h(x)+'</li>').join('')+'</ol></div>').join('')+'</div>':'<div class="none">아직 수록곡이 없어요.</div>')
 +(d.note?'<div class="note">'+h(d.note)+'</div>':'')
 +'<button class="open">노션에서 열기 ↗</button></div>';
-card.querySelector('.x').onclick=hide;
-card.querySelector('.open').onclick=()=>{const w=window.open(d.u,'_blank');if(!w)location.href=d.u};
-card.scrollTop=0;m.classList.add('show')}
-function hide(){m.classList.remove('show');document.querySelectorAll('.lp.on').forEach(x=>x.classList.remove('on'))}
-m.onclick=e=>{if(e.target===m)hide()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
-document.querySelectorAll('.lp').forEach(e=>e.onclick=()=>{
-if(matchMedia('(hover:hover)').matches||e.classList.contains('on')){show(+e.dataset.i);return}
-document.querySelectorAll('.lp.on').forEach(x=>x.classList.remove('on'));e.classList.add('on')});
+card.querySelector('.open').onclick=()=>openPage(i);
+// place the card beside the hovered LP, on whichever side has more room
+const r=el.getBoundingClientRect(),W=innerWidth,cw=Math.min(600,W-12);
+let left=r.right+14; if(left+cw>W-6) left=r.left-14-cw; if(left<6) left=Math.max(6,Math.min(W-cw-6,r.left));
+m.style.left=left+'px';m.style.width=cw+'px';card.scrollTop=0;m.classList.add('show')}
+function hide(){cur=-1;m.classList.remove('show');document.querySelectorAll('.lp.on').forEach(x=>x.classList.remove('on'))}
+const later=()=>{clearTimeout(timer);timer=setTimeout(hide,180)};
+const keep=()=>clearTimeout(timer);
+document.querySelectorAll('.lp').forEach(e=>{const i=+e.dataset.i;
+if(HOVER){
+  e.onmouseenter=()=>{keep();timer=setTimeout(()=>show(i,e),120)};
+  e.onmouseleave=later;
+  e.onclick=()=>openPage(i);
+}else{
+  e.onclick=()=>{if(e.classList.contains('on')){openPage(i);return}
+    document.querySelectorAll('.lp.on').forEach(x=>x.classList.remove('on'));e.classList.add('on');show(i,e)};
+}});
+if(HOVER){m.onmouseenter=keep;m.onmouseleave=later}
+else document.addEventListener('click',ev=>{if(!ev.target.closest('.lp')&&!ev.target.closest('.card'))hide()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hide()});
 </script></body></html>
