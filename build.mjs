@@ -42,6 +42,7 @@ async function readTracks(pageId) {
           if (!sides.length) sides.push({ s: '', t: [] });
           sides[sides.length - 1].t.push(rt);
         } else if (b.type === 'callout' && !note) note = rt;
+        else if (b.type === 'paragraph' && rt.startsWith('ℹ️') && !note) note = rt.replace(/^ℹ️\s*/, '');
       }
       cursor = j.has_more ? j.next_cursor : undefined;
     } while (cursor);
