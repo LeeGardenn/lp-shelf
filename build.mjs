@@ -90,7 +90,7 @@ html,body{margin:0;background:transparent;font-family:-apple-system,BlinkMacSyst
 .lp:hover .cov,.lp.on .cov{transform:translateY(-4px)}
 .ledge{height:8px;margin:0 -10px;background:#b08a63;border-radius:2px;box-shadow:0 5px 7px -4px rgba(0,0,0,.35)}
 .cap{margin-top:7px;font-size:12px;font-weight:600;color:#37352f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cap i{display:block;font-style:normal;font-weight:400;font-size:11px;color:#888}
+.cap i{display:block;font-style:normal;font-weight:400;font-size:11px;color:#888;overflow:hidden;text-overflow:ellipsis}
 .empty{color:#999;font-size:13px;padding:0 16px}
 </style></head><body>
 <div class="t">💿 LP Shelf</div>
@@ -98,8 +98,9 @@ html,body{margin:0;background:transparent;font-family:-apple-system,BlinkMacSyst
 ${cards || '<div class="empty">소장 중인 LP가 아직 없어요.</div>'}
 </div>
 <script>
+function go(u){let ok=true;try{window.top.location.href=u}catch(err){ok=false}setTimeout(()=>{window.open(u,'_blank')},ok?2500:0)}
 document.querySelectorAll('.lp').forEach(e=>e.onclick=()=>{const u=e.dataset.u;
-if(matchMedia('(hover:hover)').matches||e.classList.contains('on')){const w=window.open(u,'_blank');if(!w)top.location.href=u;return}
+if(matchMedia('(hover:hover)').matches||e.classList.contains('on')){go(u);return}
 document.querySelectorAll('.lp.on').forEach(x=>x.classList.remove('on'));e.classList.add('on')});
 </script></body></html>
 `;
