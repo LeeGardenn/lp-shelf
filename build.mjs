@@ -186,6 +186,8 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hide()});
 </script></body></html>
 `;
   await fs.writeFile('index.html', html);
+  // Data for other widgets (e.g. the clock's daily song pick)
+  await fs.writeFile('lp.json', JSON.stringify(items.map(({ u, t, a, img, sides }) => ({ u, t, a, img, songs: sides.flatMap(x => x.t) }))));
   await fs.writeFile('.nojekyll', '');
   console.log(`done: ${items.length} LPs on the shelf (${rows.length - items.length} skipped without cover)`);
 }
