@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year Progress</title>
+<style>
+html,body{margin:0;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",sans-serif;color:#37352f}
+.w{padding:10px 6px}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.lbl{font-size:14px;font-weight:700}
+.lbl span{font-weight:400;color:#9b9a97;font-size:12px;margin-left:6px}
+.pct{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:14px;border-radius:7px;background:#ecebe9;overflow:hidden}
+.fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#8fb3d9,#4a7fc1);width:0;transition:width .8s ease}
+.ticks{display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:#b5b4b1}
+@media (prefers-color-scheme:dark){body{color:#e6e6e5}.bar{background:#2f2f2f}}
+</style></head><body>
+<div class="w">
+  <div class="top"><div class="lbl" id="l"></div><div class="pct" id="p"></div></div>
+  <div class="bar"><div class="fill" id="f"></div></div>
+  <div class="ticks"><span>1월</span><span>4월</span><span>7월</span><span>10월</span><span>12월</span></div>
+</div>
+<script>
+function upd(){const n=new Date(),y=n.getFullYear(),s=new Date(y,0,1),e=new Date(y+1,0,1);
+const r=(n-s)/(e-s),left=Math.ceil((e-n)/864e5);
+document.getElementById('l').innerHTML=y+'년<span>D-'+left+' · '+Math.floor((n-s)/864e5+1)+'일째</span>';
+document.getElementById('p').textContent=(r*100).toFixed(1)+'%';
+document.getElementById('f').style.width=(r*100).toFixed(2)+'%';}
+upd();setInterval(upd,60000);
+</script></body></html>
