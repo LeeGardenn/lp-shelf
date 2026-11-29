@@ -72,6 +72,31 @@ async function fillIcons() {
   if (n) console.log(`set 💿 icon on ${n} LP page(s)`);
 }
 
+// Closet: icon = colored circle matching the item's category (needs the connection on the 👕 옷장 table too)
+const CLOSET_DS = '426b2fee-d8d2-810c-86f7-000bbb4e4dd3';
+const CAT_DOT = { '상의': '🔵', '하의': '🟢', '아우터': '🟤', '원피스·세트': '🩷', '신발': '🟠', '가방': '🟣', '액세서리': '🟡' };
+async function closetIcons() {
+  let cursor, n = 0;
+  try {
+    do {
+      const j = await notion('data_sources/' + CLOSET_DS + '/query', { page_size: 100, start_cursor: cursor }, '2025-09-03');
+      for (const pg of j.results) {
+        const want = CAT_DOT[pg.properties['카테고리']?.select?.name];
+        if (!want || pg.icon?.emoji === want) continue;
+        const r = await fetch('https://api.notion.com/v1/pages/' + pg.id, {
+          method: 'PATCH',
+          headers: { Authorization: `Bearer ${TOKEN}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ icon: { type: 'emoji', emoji: want } }),
+        });
+        if (!r.ok) { console.warn('closet icon not set:', r.status); return; }
+        n++;
+      }
+      cursor = j.has_more ? j.next_cursor : undefined;
+    } while (cursor);
+  } catch (e) { console.warn('closet icons skipped:', e.message); }
+  if (n) console.log(`updated ${n} closet icon(s)`);
+}
+
 async function queryAll() {
   const filter = { property: '상태', select: { equals: STATUS } };
   const sorts = [{ property: '구매일', direction: 'ascending' }, { timestamp: 'created_time', direction: 'ascending' }]; // oldest purchase first
@@ -103,6 +128,7 @@ const color = s => PALETTE[[...s].reduce((h, c) => (h * 31 + c.codePointAt(0)) >
 async function main() {
   if (!TOKEN) throw new Error('NOTION_TOKEN secret is missing');
   await fillIcons();
+  await closetIcons();
   const rows = await queryAll();
   await fs.mkdir('covers', { recursive: true });
   const keep = new Set();
