@@ -50,6 +50,28 @@ async function readTracks(pageId) {
   return { sides: sides.filter(x => x.t.length), note };
 }
 
+// Gives every LP page without an icon the 💿 icon (needs "update content" permission on the Notion connection)
+async function fillIcons() {
+  let cursor, n = 0;
+  try {
+    do {
+      const j = await notion('data_sources/' + DATA_SOURCE_ID + '/query', { page_size: 100, start_cursor: cursor }, '2025-09-03');
+      for (const pg of j.results) {
+        if (pg.icon) continue;
+        const r = await fetch('https://api.notion.com/v1/pages/' + pg.id, {
+          method: 'PATCH',
+          headers: { Authorization: `Bearer ${TOKEN}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ icon: { type: 'emoji', emoji: '💿' } }),
+        });
+        if (!r.ok) { console.warn('icon not set (check the connection has update permission):', r.status); return; }
+        n++;
+      }
+      cursor = j.has_more ? j.next_cursor : undefined;
+    } while (cursor);
+  } catch (e) { console.warn('icon fill skipped:', e.message); }
+  if (n) console.log(`set 💿 icon on ${n} LP page(s)`);
+}
+
 async function queryAll() {
   const filter = { property: '상태', select: { equals: STATUS } };
   const sorts = [{ property: '구매일', direction: 'ascending' }, { timestamp: 'created_time', direction: 'ascending' }]; // oldest purchase first
@@ -80,6 +102,7 @@ const color = s => PALETTE[[...s].reduce((h, c) => (h * 31 + c.codePointAt(0)) >
 
 async function main() {
   if (!TOKEN) throw new Error('NOTION_TOKEN secret is missing');
+  await fillIcons();
   const rows = await queryAll();
   await fs.mkdir('covers', { recursive: true });
   const keep = new Set();
