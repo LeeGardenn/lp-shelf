@@ -125,11 +125,11 @@ html,body{margin:0;background:transparent;font-family:-apple-system,BlinkMacSyst
 .cap{margin-top:7px;font-size:12px;font-weight:600;color:#37352f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cap i{display:block;font-style:normal;font-weight:400;font-size:11px;color:#888;overflow:hidden;text-overflow:ellipsis}
 .empty{color:#999;font-size:13px;padding:0 16px}
-.m{position:fixed;inset:0;background:rgba(15,15,15,.45);display:flex;align-items:center;justify-content:center;padding:10px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.m{position:fixed;top:6px;bottom:6px;left:6px;display:flex;align-items:flex-start;z-index:9;opacity:0;pointer-events:none;transition:opacity .15s}
 .m.show{opacity:1;pointer-events:auto}
-.card{position:relative;background:#fff;color:#37352f;border-radius:10px;width:100%;max-width:640px;max-height:100%;overflow:auto;display:flex;gap:18px;padding:18px;box-sizing:border-box;box-shadow:0 12px 40px rgba(0,0,0,.3);transform:translateY(8px);transition:transform .2s}
+.card{position:relative;background:#fff;color:#37352f;border-radius:10px;width:100%;max-height:100%;overflow:auto;display:flex;gap:16px;padding:16px;box-sizing:border-box;box-shadow:0 10px 32px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.05);transform:translateY(6px);transition:transform .15s}
 .m.show .card{transform:none}
-.card>img{width:150px;height:150px;flex:none;border-radius:4px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.card>img{width:120px;height:120px;flex:none;border-radius:4px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .info{flex:1;min-width:0}
 .info h2{margin:0 26px 4px 0;font-size:18px;line-height:1.3}
 .sub{font-size:13px;color:#787774}
@@ -141,9 +141,9 @@ html,body{margin:0;background:transparent;font-family:-apple-system,BlinkMacSyst
 .side ol{margin:0;padding-left:20px;font-size:12.5px;line-height:1.55}
 .note{margin-top:10px;font-size:11.5px;color:#9b9a97}
 .none{margin-top:12px;font-size:12px;color:#9b9a97}
-.x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;line-height:1;color:#9b9a97;cursor:pointer}
 .open{display:inline-block;margin-top:12px;font-size:12px;color:#37352f;background:#f1f0ef;border:0;border-radius:5px;padding:5px 10px;cursor:pointer}
-@media(max-width:460px){.card{flex-direction:column;align-items:center}.card>img{width:120px;height:120px}.info{width:100%}}
+@media(max-width:460px){.card{flex-direction:column;align-items:center}.card>img{width:96px;height:96px}.info{width:100%}}
+@media(hover:hover){.open{display:none}}
 </style></head><body>
 <div class="t">💿 LP Shelf</div>
 <div class="row">
@@ -154,21 +154,35 @@ ${cards || '<div class="empty">소장 중인 LP가 아직 없어요.</div>'}
 const D=${JSON.stringify(items.map(({u,t,a,y,img,g,r,sides,note})=>({u,t,a,y,img,g,r,sides,note}))).replace(/</g,'\\u003c')};
 const m=document.getElementById('m'),card=document.getElementById('card');
 const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function show(i){const d=D[i];
-card.innerHTML='<button class="x" aria-label="닫기">×</button><img src="'+h(d.img)+'" alt=""><div class="info"><h2>'+h(d.t)+'</h2><div class="sub">'+h(d.a)+(d.y?' · '+d.y:'')+'</div>'
+const HOVER=matchMedia('(hover:hover)').matches;
+let cur=-1,timer;
+function openPage(i){const u=D[i].u;const w=window.open(u,'_blank');if(!w)location.href=u}
+function show(i,el){if(cur===i&&m.classList.contains('show'))return;cur=i;const d=D[i];
+card.innerHTML='<img src="'+h(d.img)+'" alt=""><div class="info"><h2>'+h(d.t)+'</h2><div class="sub">'+h(d.a)+(d.y?' · '+d.y:'')+'</div>'
 +'<div class="chips">'+d.g.map(x=>'<span class="chip">'+h(x)+'</span>').join('')+(d.r?'<span class="rate">'+h(d.r)+'</span>':'')+'</div>'
 +(d.sides.length?'<div class="tl">'+d.sides.map(sd=>'<div class="side">'+(sd.s?'<b>'+h(sd.s)+'</b>':'')+'<ol>'+sd.t.map(x=>'<li>'+h(x)+'</li>').join('')+'</ol></div>').join('')+'</div>':'<div class="none">아직 수록곡이 없어요.</div>')
 +(d.note?'<div class="note">'+h(d.note)+'</div>':'')
 +'<button class="open">노션에서 열기 ↗</button></div>';
-card.querySelector('.x').onclick=hide;
-card.querySelector('.open').onclick=()=>{const w=window.open(d.u,'_blank');if(!w)location.href=d.u};
-card.scrollTop=0;m.classList.add('show')}
-function hide(){m.classList.remove('show');document.querySelectorAll('.lp.on').forEach(x=>x.classList.remove('on'))}
-m.onclick=e=>{if(e.target===m)hide()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
-document.querySelectorAll('.lp').forEach(e=>e.onclick=()=>{
-if(matchMedia('(hover:hover)').matches||e.classList.contains('on')){show(+e.dataset.i);return}
-document.querySelectorAll('.lp.on').forEach(x=>x.classList.remove('on'));e.classList.add('on')});
+card.querySelector('.open').onclick=()=>openPage(i);
+// place the card beside the hovered LP, on whichever side has more room
+const r=el.getBoundingClientRect(),W=innerWidth,cw=Math.min(600,W-12);
+let left=r.right+14; if(left+cw>W-6) left=r.left-14-cw; if(left<6) left=Math.max(6,Math.min(W-cw-6,r.left));
+m.style.left=left+'px';m.style.width=cw+'px';card.scrollTop=0;m.classList.add('show')}
+function hide(){cur=-1;m.classList.remove('show');document.querySelectorAll('.lp.on').forEach(x=>x.classList.remove('on'))}
+const later=()=>{clearTimeout(timer);timer=setTimeout(hide,180)};
+const keep=()=>clearTimeout(timer);
+document.querySelectorAll('.lp').forEach(e=>{const i=+e.dataset.i;
+if(HOVER){
+  e.onmouseenter=()=>{keep();timer=setTimeout(()=>show(i,e),120)};
+  e.onmouseleave=later;
+  e.onclick=()=>openPage(i);
+}else{
+  e.onclick=()=>{if(e.classList.contains('on')){openPage(i);return}
+    document.querySelectorAll('.lp.on').forEach(x=>x.classList.remove('on'));e.classList.add('on');show(i,e)};
+}});
+if(HOVER){m.onmouseenter=keep;m.onmouseleave=later}
+else document.addEventListener('click',ev=>{if(!ev.target.closest('.lp')&&!ev.target.closest('.card'))hide()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hide()});
 </script></body></html>
 `;
   await fs.writeFile('index.html', html);
