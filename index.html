@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LP Shelf</title>
+<style>
+html,body{margin:0;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",sans-serif}
+.t{font-weight:700;font-size:15px;color:#37352f;margin:8px 16px 14px}
+.row{display:flex;flex-wrap:wrap;gap:26px 34px;padding:0 16px 10px}
+.lp{position:relative;width:120px;cursor:pointer}
+.box{position:relative;width:120px;height:120px}
+.disc{position:absolute;top:4px;left:4px;width:112px;height:112px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1d1d1d 2px 4px);box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .35s ease}
+.disc:after{content:"";position:absolute;inset:38px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 14px var(--c),inset 0 0 0 17px #111}
+.cov{position:absolute;inset:0;width:120px;height:120px;border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.28);transition:transform .25s ease;object-fit:cover}
+.lp:hover .disc,.lp.on .disc{transform:translateX(34px) rotate(40deg)}
+.lp:hover .cov,.lp.on .cov{transform:translateY(-4px)}
+.ledge{height:8px;margin:0 -10px;background:#b08a63;border-radius:2px;box-shadow:0 5px 7px -4px rgba(0,0,0,.35)}
+.cap{margin-top:7px;font-size:12px;font-weight:600;color:#37352f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap i{display:block;font-style:normal;font-weight:400;font-size:11px;color:#888}
+.empty{color:#999;font-size:13px;padding:0 16px}
+</style></head><body>
+<div class="t">💿 LP Shelf</div>
+<div class="row">
+<div class="lp" style="--c:#d35400" data-u="https://app.notion.com/p/An-Evening-with-Silk-Sonic-426b2feed8d2810facc2f80be301e9a1"><div class="box"><div class="disc"></div><img class="cov" src="covers/426b2feed8d2810facc2f80be301e9a1.jpg" alt="" loading="lazy"></div><div class="ledge"></div><div class="cap">An Evening with Silk Sonic<i>Silk Sonic · 2021</i></div></div>
+<div class="lp" style="--c:#7f8c8d" data-u="https://app.notion.com/p/My-Dear-Melancholy-426b2feed8d28111813dc6f1f0290648"><div class="box"><div class="disc"></div><img class="cov" src="covers/426b2feed8d28111813dc6f1f0290648.jpg" alt="" loading="lazy"></div><div class="ledge"></div><div class="cap">My Dear Melancholy,<i>The Weeknd · 2018</i></div></div>
+<div class="lp" style="--c:#7f8c8d" data-u="https://app.notion.com/p/Blonde-426b2feed8d28126a8d9e90b0e414753"><div class="box"><div class="disc"></div><img class="cov" src="covers/426b2feed8d28126a8d9e90b0e414753.webp" alt="" loading="lazy"></div><div class="ledge"></div><div class="cap">Blonde<i>Frank Ocean · 2016</i></div></div>
+<div class="lp" style="--c:#8e44ad" data-u="https://app.notion.com/p/Dawn-FM-426b2feed8d281a98097faf44de7f327"><div class="box"><div class="disc"></div><img class="cov" src="covers/426b2feed8d281a98097faf44de7f327.webp" alt="" loading="lazy"></div><div class="ledge"></div><div class="cap">Dawn FM<i>The Weeknd · 2022</i></div></div>
+<div class="lp" style="--c:#8e44ad" data-u="https://app.notion.com/p/After-Hours-426b2feed8d281cb8dbeff9260081f73"><div class="box"><div class="disc"></div><img class="cov" src="covers/426b2feed8d281cb8dbeff9260081f73.webp" alt="" loading="lazy"></div><div class="ledge"></div><div class="cap">After Hours<i>The Weeknd · 2020</i></div></div>
+<div class="lp" style="--c:#b7950b" data-u="https://app.notion.com/p/SOS-426b2feed8d281cc9464f0131f9f7996"><div class="box"><div class="disc"></div><img class="cov" src="covers/426b2feed8d281cc9464f0131f9f7996.webp" alt="" loading="lazy"></div><div class="ledge"></div><div class="cap">SOS<i>SZA · 2022</i></div></div>
+<div class="lp" style="--c:#7f8c8d" data-u="https://app.notion.com/p/Boyhood-426b2feed8d280a5bc2ac0397c0540bd"><div class="box"><div class="disc"></div><img class="cov" src="covers/426b2feed8d280a5bc2ac0397c0540bd.jpg" alt="" loading="lazy"></div><div class="ledge"></div><div class="cap">Boyhood<i>Changmo · 2019</i></div></div>
+<div class="lp" style="--c:#1f618d" data-u="https://app.notion.com/p/Freudian-427b2feed8d2818bb9badfd1ea578f25"><div class="box"><div class="disc"></div><img class="cov" src="covers/427b2feed8d2818bb9badfd1ea578f25.webp" alt="" loading="lazy"></div><div class="ledge"></div><div class="cap">Freudian<i>Daniel Caesar · 2017</i></div></div>
+</div>
+<script>
+document.querySelectorAll('.lp').forEach(e=>e.onclick=()=>{const u=e.dataset.u;
+if(matchMedia('(hover:hover)').matches||e.classList.contains('on')){const w=window.open(u,'_blank');if(!w)top.location.href=u;return}
+document.querySelectorAll('.lp.on').forEach(x=>x.classList.remove('on'));e.classList.add('on')});
+</script></body></html>
