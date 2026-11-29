@@ -52,7 +52,7 @@ async function readTracks(pageId) {
 
 async function queryAll() {
   const filter = { property: '상태', select: { equals: STATUS } };
-  const sorts = [{ timestamp: 'created_time', direction: 'ascending' }];
+  const sorts = [{ property: '구매일', direction: 'ascending' }, { timestamp: 'created_time', direction: 'ascending' }]; // oldest purchase first
   const tries = [
     ['data_sources/' + DATA_SOURCE_ID + '/query', '2025-09-03'],
     ['databases/' + DATABASE_ID + '/query', '2022-06-28'],
